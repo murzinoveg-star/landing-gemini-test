@@ -12,13 +12,13 @@
 </head>
 <body class="bg-canvas text-ink antialiased selection:bg-accent-soft selection:text-accent">
 
-  <!-- Фиксированный хедер (4 колонки) -->
-  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-subtle">
+  <!-- Фиксированный хедер поверх 100vh Hero (переключается в светлую тему при скролле) -->
+  <header id="siteHeader" class="site-header">
     <div class="layout-container py-4">
       <div class="grid-4 items-center">
         <div class="flex items-center justify-between md:justify-start">
-          <a href="#top" class="inline-flex items-center gap-2.5 font-display font-semibold text-lg tracking-tight text-ink">
-            <span class="w-3 h-3 rounded-full bg-accent" aria-hidden="true"></span>
+          <a href="#top" class="inline-flex items-center gap-2.5 font-display font-semibold text-lg tracking-tight">
+            <span class="w-3 h-3 rounded-full bg-emerald-400" aria-hidden="true"></span>
             ЛИНИЯ ПАРКА
           </a>
           <button
@@ -30,17 +30,17 @@
           </button>
         </div>
 
-        <nav aria-label="Основная навигация" class="hidden lg:flex lg:col-span-2 items-center justify-center gap-5 xl:gap-7 text-sm xl:text-[15px] text-muted">
-          <a href="#advantages" class="hover:text-ink transition-colors">Преимущества</a>
-          <a href="#quiz" class="hover:text-ink transition-colors">Подбор квартиры</a>
-          <a href="#layouts" class="hover:text-ink transition-colors">Планировки</a>
-          <a href="#location" class="hover:text-ink transition-colors">Локация</a>
-          <a href="#mortgage" class="hover:text-ink transition-colors">Ипотека</a>
-          <a href="#construction" class="hover:text-ink transition-colors">Строительство</a>
+        <nav aria-label="Основная навигация" class="hidden lg:flex lg:col-span-2 items-center justify-center gap-5 xl:gap-7 text-sm xl:text-[15px] opacity-90">
+          <a href="#advantages" class="hover:opacity-100 transition-opacity">Преимущества</a>
+          <a href="#quiz" class="hover:opacity-100 transition-opacity">Подбор квартиры</a>
+          <a href="#layouts" class="hover:opacity-100 transition-opacity">Планировки</a>
+          <a href="#location" class="hover:opacity-100 transition-opacity">Локация</a>
+          <a href="#mortgage" class="hover:opacity-100 transition-opacity">Ипотека</a>
+          <a href="#construction" class="hover:opacity-100 transition-opacity">Строительство</a>
         </nav>
 
         <div class="hidden md:flex items-center justify-end gap-4">
-          <a href="tel:+74950000000" class="text-[15px] font-medium text-ink tabular-nums hover:text-accent transition-colors">
+          <a href="tel:+74950000000" class="text-[15px] font-medium tabular-nums hover:opacity-80 transition-opacity">
             +7 (495) 000-00-00
           </a>
           <button
@@ -56,110 +56,83 @@
   </header>
 
   <main id="top">
-    <!-- СЕКЦИЯ 1: ПЕРВЫЙ ЭКРАН (HERO) -->
-    <section class="border-b border-subtle pt-10 pb-14 lg:pt-16 lg:pb-20 2xl:pt-20 2xl:pb-24">
-      <div class="layout-container">
-        <div class="grid-4 items-stretch mb-10 lg:mb-14">
-          <div class="md:col-span-2 flex flex-col justify-between bg-surface border border-subtle rounded-2xl p-6 sm:p-8 lg:p-10 2xl:p-12">
-            <div>
-              <p class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent-soft text-accent text-xs sm:text-[13px] font-medium mb-6">
-                Жилой комплекс комфорт+ класса · Сдача IV кв. 2027
-              </p>
+    <!-- СЕКЦИЯ 1: ПОЛНОЭКРАННЫЙ HERO (100vh + ФОНОВОЕ ИЗОБРАЖЕНИЕ + ФИЛЬТР ЧИТАЕМОСТИ) -->
+    <section id="heroSection" class="hero-section">
+      <!-- Фоновое изображение (локальный ресурс, 100% CSP) и трёхслойный фильтр -->
+      <img
+        src="/images/hero-bg.jpg"
+        alt=""
+        aria-hidden="true"
+        class="hero-bg-img"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-              <h1 class="font-display font-medium text-[32px] sm:text-[42px] lg:text-[52px] 2xl:text-[64px] leading-[1.08] tracking-[-0.02em] text-ink mb-6">
-                Квартиры у лесопарка с готовой отделкой и закрытым двором
-              </h1>
+      <!-- Верхняя и центральная рабочая зона -->
+      <div class="relative z-10 layout-container flex-1 flex flex-col justify-between pt-28 pb-10 lg:pt-32 lg:pb-12">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-[13px] font-medium text-white">
+            <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+            Жилой комплекс комфорт+ класса · Сдача IV кв. 2027
+          </p>
+          <p class="hidden sm:block text-xs text-white/75 tabular-nums">
+            Парковый проезд, д. 12 · 42 га лесопарка через дорогу
+          </p>
+        </div>
 
-              <p class="text-base lg:text-lg leading-relaxed text-muted max-w-2xl mb-8 lg:mb-10">
-                Три монолитных корпуса в 7 минутах пешком от метро. Потолки 3,05&nbsp;м, подземный паркинг с лифтом на этаж и 42 гектара парка через дорогу.
-              </p>
-            </div>
+        <!-- Основной контент: 3 колонки УТП + 1 колонка статусной карточки -->
+        <div class="grid-4 items-end my-auto py-8 lg:py-0">
+          <div class="md:col-span-2 lg:col-span-3">
+            <h1 class="font-display font-medium text-[34px] sm:text-[46px] lg:text-[56px] 2xl:text-[68px] leading-[1.05] tracking-[-0.02em] text-white max-w-4xl mb-6">
+              Квартиры у лесопарка с готовой отделкой и закрытым двором
+            </h1>
 
-            <div>
-              <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
-                <a href="#quiz" class="btn-primary">
-                  Подобрать квартиру за 1 минуту
-                </a>
-                <button type="button" data-open-modal="catalog_pdf" class="btn-secondary">
-                  Скачать каталог с ценами (PDF)
-                </button>
-              </div>
-              <p class="mt-4 text-[13px] text-muted tabular-nums">
-                Обновлено сегодня · В продаже 64 квартиры
-              </p>
+            <p class="text-base lg:text-lg leading-relaxed text-white/85 max-w-2xl mb-8 lg:mb-10">
+              Три монолитных корпуса с клинкерными фасадами в 7 минутах пешком от метро. Потолки 3,05&nbsp;м, подземный паркинг с лифтом на этаж и приватный двор-парк.
+            </p>
+
+            <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+              <a href="#quiz" class="btn-primary">
+                Подобрать квартиру за 1 минуту
+              </a>
+              <button type="button" data-open-modal="catalog_pdf" class="btn-hero-glass">
+                Скачать каталог с ценами (PDF)
+              </button>
             </div>
           </div>
 
-          <div class="md:col-span-2 relative overflow-hidden rounded-2xl border border-subtle bg-dark text-white min-h-[360px] lg:min-h-[540px] flex flex-col justify-between p-6 sm:p-8 lg:p-10">
-            <svg
-              class="absolute inset-0 w-full h-full object-cover opacity-90 pointer-events-none"
-              viewBox="0 0 800 640"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <rect width="800" height="640" fill="#161918" />
-              <circle cx="650" cy="120" r="220" fill="#1F4E3D" fill-opacity="0.35" />
-              <rect x="70" y="150" width="210" height="490" fill="#232826" stroke="#363D3A" />
-              <rect x="300" y="80" width="240" height="560" fill="#2B322F" stroke="#454E4A" />
-              <rect x="560" y="210" width="180" height="430" fill="#1F2422" stroke="#363D3A" />
-              <g fill="#E6EFEA" fill-opacity="0.16">
-                <rect x="96" y="185" width="44" height="64" />
-                <rect x="156" y="185" width="44" height="64" />
-                <rect x="216" y="185" width="44" height="64" />
-                <rect x="96" y="275" width="44" height="64" />
-                <rect x="156" y="275" width="44" height="64" />
-                <rect x="216" y="275" width="44" height="64" />
-                <rect x="328" y="115" width="52" height="72" />
-                <rect x="394" y="115" width="52" height="72" />
-                <rect x="460" y="115" width="52" height="72" />
-                <rect x="328" y="210" width="52" height="72" />
-                <rect x="394" y="210" width="52" height="72" />
-                <rect x="460" y="210" width="52" height="72" />
-                <rect x="328" y="305" width="52" height="72" />
-                <rect x="394" y="305" width="52" height="72" />
-                <rect x="460" y="305" width="52" height="72" />
-                <rect x="586" y="245" width="44" height="62" />
-                <rect x="646" y="245" width="44" height="62" />
-                <rect x="586" y="330" width="44" height="62" />
-                <rect x="646" y="330" width="44" height="62" />
-              </g>
-              <path d="M0 560C110 510 210 520 320 555C450 595 590 500 800 545V640H0V560Z" fill="#1F4E3D" />
-              <path d="M0 595C160 555 310 570 480 600C610 622 710 580 800 595V640H0V595Z" fill="#163A2D" />
-            </svg>
-
-            <div class="relative z-10 flex items-center justify-between gap-4">
-              <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-xs font-medium">
-                Корпуса 1–3 · Монолит-кирпич
-              </span>
-              <span class="text-xs text-white/75 tabular-nums">55.75° N, 37.61° E</span>
-            </div>
-
-            <div class="relative z-10 bg-dark/80 backdrop-blur-md border border-white/15 rounded-xl p-5 max-w-md">
-              <p class="text-xs uppercase tracking-wider text-white/60 mb-1">Архитектурная концепция</p>
-              <p class="text-sm sm:text-[15px] leading-snug text-white">
-                Вентилируемые фасады из клинкерного кирпича, витражное остекление лоджий и приватный двор-парк на стилобате.
-              </p>
+          <div class="md:col-span-2 lg:col-span-1 mt-8 lg:mt-0">
+            <div class="rounded-2xl border border-white/20 bg-dark/55 backdrop-blur-md p-5 sm:p-6">
+              <p class="text-xs uppercase tracking-wider text-white/60 mb-1.5">Актуальное наличие</p>
+              <p class="font-display font-medium text-2xl text-white tabular-nums mb-1">64 квартиры</p>
+              <p class="text-xs text-white/75 mb-4">Обновлено сегодня · Бронь цены на 5 дней</p>
+              <a href="#layouts" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-300 hover:text-white transition-colors">
+                Смотреть планировки →
+              </a>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="grid-4">
-          <div class="bg-surface border border-subtle rounded-2xl p-6">
-            <p class="font-display font-medium text-2xl lg:text-[28px] text-ink tabular-nums mb-1.5">От 9,8 млн ₽</p>
-            <p class="text-sm text-muted">стоимость квартир на текущем этапе</p>
-          </div>
-          <div class="bg-surface border border-subtle rounded-2xl p-6">
-            <p class="font-display font-medium text-2xl lg:text-[28px] text-ink tabular-nums mb-1.5">От 6%</p>
-            <p class="text-sm text-muted">семейная ипотека на весь срок</p>
-          </div>
-          <div class="bg-surface border border-subtle rounded-2xl p-6">
-            <p class="font-display font-medium text-2xl lg:text-[28px] text-ink tabular-nums mb-1.5">7 минут</p>
-            <p class="text-sm text-muted">пешком до станции метро и ТПУ</p>
-          </div>
-          <div class="bg-surface border border-subtle rounded-2xl p-6">
-            <p class="font-display font-medium text-2xl lg:text-[28px] text-ink tabular-nums mb-1.5">100% эскроу</p>
-            <p class="text-sm text-muted">безопасная покупка по 214-ФЗ</p>
+      <!-- Нижняя 4-колоночная полоса фактов внутри 100vh -->
+      <div class="relative z-10 border-t border-white/15 bg-dark/45 backdrop-blur-md">
+        <div class="layout-container">
+          <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/15">
+            <div class="py-5 pr-4 lg:py-6 lg:pr-6">
+              <p class="font-display font-medium text-xl sm:text-2xl lg:text-[26px] text-white tabular-nums">От 9,8 млн ₽</p>
+              <p class="text-xs sm:text-sm text-white/70 mt-0.5">стоимость на текущем этапе</p>
+            </div>
+            <div class="py-5 pl-4 lg:py-6 lg:px-6">
+              <p class="font-display font-medium text-xl sm:text-2xl lg:text-[26px] text-white tabular-nums">От 6%</p>
+              <p class="text-xs sm:text-sm text-white/70 mt-0.5">семейная ипотека на весь срок</p>
+            </div>
+            <div class="py-5 pr-4 lg:py-6 lg:px-6">
+              <p class="font-display font-medium text-xl sm:text-2xl lg:text-[26px] text-white tabular-nums">7 минут</p>
+              <p class="text-xs sm:text-sm text-white/70 mt-0.5">пешком до станции метро и ТПУ</p>
+            </div>
+            <div class="py-5 pl-4 lg:py-6 lg:pl-6">
+              <p class="font-display font-medium text-xl sm:text-2xl lg:text-[26px] text-white tabular-nums">100% эскроу</p>
+              <p class="text-xs sm:text-sm text-white/70 mt-0.5">безопасная покупка по 214-ФЗ</p>
+            </div>
           </div>
         </div>
       </div>

@@ -905,6 +905,20 @@
 
   renderConstructionSlide(0);
 
+
+  /* ======================== ХЕДЕР ПОВЕРХ 100VH HERO ======================== */
+  const siteHeader = document.getElementById("siteHeader");
+  const heroSection = document.getElementById("heroSection");
+
+  if (siteHeader && heroSection) {
+    const syncHeaderTheme = () => {
+      const threshold = Math.max(heroSection.offsetHeight - 90, 120);
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > threshold);
+    };
+    window.addEventListener("scroll", syncHeaderTheme, { passive: true });
+    syncHeaderTheme();
+  }
+
   renderQuizStep();
   refreshCsrfToken();
 })();

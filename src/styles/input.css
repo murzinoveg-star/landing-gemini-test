@@ -25,12 +25,39 @@
     @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 2xl:gap-6;
   }
 
+  .site-header {
+    @apply fixed top-0 inset-x-0 z-40 border-b border-white/15 bg-dark/35 text-white backdrop-blur-md transition-colors duration-300;
+  }
+
+  .site-header.is-scrolled {
+    @apply border-subtle bg-canvas/95 text-ink;
+  }
+
+  .hero-section {
+    @apply relative flex flex-col justify-between min-h-[100svh] lg:h-screen lg:min-h-[760px] lg:max-h-[1080px] overflow-hidden bg-dark text-white;
+  }
+
+  .hero-bg-img {
+    @apply absolute inset-0 w-full h-full object-cover object-center scale-[1.02] brightness-[0.92] contrast-[1.06] saturate-[0.92] pointer-events-none select-none;
+  }
+
+  .hero-scrim {
+    @apply absolute inset-0 pointer-events-none;
+    background:
+      linear-gradient(100deg, rgba(16, 20, 18, 0.88) 0%, rgba(16, 20, 18, 0.62) 48%, rgba(16, 20, 18, 0.20) 100%),
+      linear-gradient(180deg, rgba(16, 20, 18, 0.58) 0%, rgba(16, 20, 18, 0) 24%, rgba(16, 20, 18, 0) 58%, rgba(16, 20, 18, 0.90) 100%);
+  }
+
   .btn-primary {
     @apply inline-flex items-center justify-center h-14 px-7 rounded-full bg-accent text-white font-medium text-[15px] leading-none transition-all duration-200 hover:bg-accent-hover active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-45 disabled:cursor-not-allowed;
   }
 
   .btn-secondary {
     @apply inline-flex items-center justify-center h-14 px-7 rounded-full border border-ink bg-transparent text-ink font-medium text-[15px] leading-none transition-all duration-200 hover:bg-ink hover:text-white active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-45 disabled:cursor-not-allowed;
+  }
+
+  .btn-hero-glass {
+    @apply inline-flex items-center justify-center h-14 px-7 rounded-full border border-white/35 bg-white/10 backdrop-blur-md text-white font-medium text-[15px] leading-none transition-all duration-200 hover:bg-white hover:text-ink active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-dark;
   }
 
   .input-field {
