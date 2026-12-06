@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F6F5F2;
+    color: #161918;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .layout-container {
+    @apply w-full max-w-container mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12;
+  }
+
+  .grid-4 {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 2xl:gap-6;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center h-14 px-7 rounded-full bg-accent text-white font-medium text-[15px] leading-none transition-all duration-200 hover:bg-accent-hover active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-45 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center h-14 px-7 rounded-full border border-ink bg-transparent text-ink font-medium text-[15px] leading-none transition-all duration-200 hover:bg-ink hover:text-white active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-45 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply w-full h-14 px-4 rounded-lg bg-surface border border-subtle text-ink text-[15px] placeholder:text-muted/70 transition-colors focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent;
+  }
+
+  .quiz-option {
+    @apply relative flex items-center justify-between gap-4 min-h-[64px] px-5 py-4 rounded-xl bg-surface border border-subtle text-left text-[15px] font-medium text-ink transition-all duration-150 cursor-pointer hover:border-ink/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+  }
+
+  .quiz-option.is-selected {
+    @apply bg-accent-soft border-accent text-accent;
+  }
+
+  .filter-tab {
+    @apply inline-flex items-center justify-center h-11 px-5 rounded-full border border-subtle bg-surface text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink cursor-pointer;
+  }
+
+  .filter-tab.is-active {
+    @apply bg-ink border-ink text-white;
+  }
+
+  .channel-tab {
+    @apply inline-flex items-center justify-center h-11 px-4 rounded-full border border-subtle bg-surface text-sm font-medium text-ink transition-colors hover:border-accent cursor-pointer;
+  }
+
+  .channel-tab.is-active {
+    @apply bg-accent border-accent text-white;
+  }
+
+  .location-item {
+    @apply w-full text-left p-5 rounded-2xl bg-surface border border-subtle transition-all duration-150 cursor-pointer hover:border-ink/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+  }
+
+  .location-item.is-active {
+    @apply bg-accent-soft border-accent;
+  }
+
+  .map-pin {
+    @apply cursor-pointer transition-opacity duration-150;
+  }
+
+  .map-pin-ring {
+    @apply opacity-0 transition-opacity duration-200;
+  }
+
+  .map-pin.is-active .map-pin-ring {
+    @apply opacity-100;
+  }
+
+  .range-slider {
+    @apply w-full h-2 rounded-full bg-subtle appearance-none cursor-pointer accent-accent;
+  }
+
+  .progress-bar-track {
+    @apply w-full h-2 rounded-full bg-subtle overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full bg-accent transition-all duration-300;
+  }
+
+  .progress-78 {
+    width: 78%;
+  }
+
+  .progress-62 {
+    width: 62%;
+  }
+
+  .progress-48 {
+    width: 48%;
+  }
+}
